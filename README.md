@@ -1,17 +1,28 @@
-# stocksense_project
+# SmartStock
 
-A new Flutter project.
+SmartStock is an inventory and stock management system designed to simplify product and inventory operations.
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+- User Authentication
+- Product Management
+- Category Management
+- Stock In/Out Management
+- Sales Management
+- Supplier Management
+- Inventory Dashboard
+- Search and Filter
+- Transaction History
+- AI-Based Demand Forecasting
 
-A few resources to get you started if this is your first Flutter project:
+## Technology Stack
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+- Flutter
+- MongoDB
+- Express.js
+- React.js
+- Node.js
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Project Status
+
+Currently under development.
