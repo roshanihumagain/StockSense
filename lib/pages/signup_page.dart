@@ -1,5 +1,5 @@
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SignupPage extends StatefulWidget {
   const SignupPage({super.key});
@@ -177,7 +177,7 @@ class _SignupPageState extends State<SignupPage> {
                           borderRadius: BorderRadius.circular(13),
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.black.withOpacity(0.04),
+                              color: Colors.black.withValues(alpha: 0.5),
                               blurRadius: 10,
                               offset: const Offset(0, 3),
                             ),

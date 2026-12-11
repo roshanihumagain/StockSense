@@ -1,5 +1,5 @@
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class OnboardingPage3 extends StatelessWidget {
   final VoidCallback onGetStarted;
@@ -122,7 +122,7 @@ class OnboardingPage3 extends StatelessWidget {
       decoration: BoxDecoration(
         color: isActive
             ? primaryColor
-            : Colors.grey.withOpacity(0.25),
+            : Colors.black.withValues(alpha: 0.5),
         borderRadius: BorderRadius.circular(10),
       ),
     );

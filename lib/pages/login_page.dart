@@ -1,5 +1,5 @@
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'signup_page.dart';
 
 class LoginPage extends StatefulWidget {
@@ -47,6 +47,7 @@ class _LoginPageState extends State<LoginPage> {
                     vertical: 30,
                   ),
                   child: Column(
+                    mainAxisSize: MainAxisSize.min,
                     children: [
 
                       // Logo and App Name
@@ -102,7 +103,7 @@ class _LoginPageState extends State<LoginPage> {
                           borderRadius: BorderRadius.circular(15),
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.black.withOpacity(0.04),
+                              color: Colors.black.withValues(alpha: 0.5),
                               blurRadius: 10,
                               offset: const Offset(0, 3),
                             ),
@@ -305,7 +306,8 @@ class _LoginPageState extends State<LoginPage> {
                         ),
                       ),
 
-                      const Spacer(),
+                      // Fixed spacing instead of Spacer()
+                      const SizedBox(height: 35),
 
                       // Create Account
                       Row(

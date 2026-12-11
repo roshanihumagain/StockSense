@@ -1,7 +1,7 @@
 
 import 'dart:async';
-import 'package:flutter/material.dart';
-import 'login_page.dart';
+import 'package:material_ui/material_ui.dart';
+import 'onboarding_flow.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -11,7 +11,6 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-
   final Color darkGreen = const Color(0xFF203F34);
   final Color backgroundColor = const Color(0xFFF7F7F3);
 
@@ -25,7 +24,7 @@ class _SplashScreenState extends State<SplashScreen> {
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
-          builder: (context) => const LoginPage(),
+          builder: (context) => const OnboardingFlow(),
         ),
       );
     });
@@ -39,12 +38,9 @@ class _SplashScreenState extends State<SplashScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-
-            // Logo and App Name
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-
                 Container(
                   height: 32,
                   width: 32,
@@ -58,9 +54,7 @@ class _SplashScreenState extends State<SplashScreen> {
                     size: 17,
                   ),
                 ),
-
                 const SizedBox(width: 8),
-
                 Text(
                   'STOCKSENSE',
                   style: TextStyle(
@@ -71,10 +65,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 ),
               ],
             ),
-
             const SizedBox(height: 8),
-
-            // Tagline
             const Text(
               'Know Your Stock. Plan Smarter.',
               style: TextStyle(
