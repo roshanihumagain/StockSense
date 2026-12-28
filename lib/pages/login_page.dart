@@ -1,5 +1,7 @@
+
 import 'package:material_ui/material_ui.dart';
 import 'signup_page.dart';
+import 'dashboard_page.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -25,10 +27,12 @@ class _LoginPageState extends State<LoginPage> {
     super.dispose();
   }
 
+  // Demo login: navigate directly to the dashboard.
   void login() {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Login button clicked'),
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const DashboardPage(),
       ),
     );
   }
