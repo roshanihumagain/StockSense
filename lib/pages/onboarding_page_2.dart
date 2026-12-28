@@ -11,8 +11,8 @@ class OnboardingPage2 extends StatelessWidget {
     required this.onSkip,
   });
 
-  static const Color primaryColor = Color(0xFF203D32);
-  static const Color backgroundColor = Color(0xFFF7FAF7);
+  static const Color primaryColor = Color(0xFF203F34);
+  static const Color backgroundColor = Color(0xFFF7F7F3);
 
   @override
   Widget build(BuildContext context) {
@@ -20,10 +20,9 @@ class OnboardingPage2 extends StatelessWidget {
       backgroundColor: backgroundColor,
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24),
+          padding: const EdgeInsets.symmetric(horizontal: 26),
           child: Column(
             children: [
-              // Skip Button
               Align(
                 alignment: Alignment.topRight,
                 child: TextButton(
@@ -31,81 +30,76 @@ class OnboardingPage2 extends StatelessWidget {
                   child: const Text(
                     'Skip',
                     style: TextStyle(
-                      fontSize: 13,
-                      color: Color(0xFF333333),
+                      fontSize: 14,
+                      color: Colors.black54,
+                      fontWeight: FontWeight.w500,
                     ),
                   ),
                 ),
               ),
 
-              const Spacer(flex: 3),
+              const Spacer(flex: 2),
 
-              // Inventory Icon
               Container(
-                height: 76,
-                width: 76,
+                height: 112,
+                width: 112,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF1F5F2),
+                  color: const Color(0xFFE4F1E8),
                   shape: BoxShape.circle,
                   border: Border.all(
-                    color: const Color(0xFFE6ECE7),
-                    width: 0.7,
+                    color: const Color(0xFFD5E7DA),
                   ),
                 ),
                 child: const Icon(
                   Icons.layers_outlined,
-                  size: 27,
-                  color: Color(0xFF263C32),
+                  size: 46,
+                  color: primaryColor,
                 ),
               ),
 
-              const SizedBox(height: 27),
+              const SizedBox(height: 36),
 
-              // Title
               const Text(
                 'Track Your Atelier Stock',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w600,
-                  color: Color(0xFF171717),
+                  fontSize: 23,
+                  fontWeight: FontWeight.w700,
+                  color: Color(0xFF202A24),
                 ),
               ),
 
-              const SizedBox(height: 10),
+              const SizedBox(height: 16),
 
-              // Description
               const Text(
-                'Keep tabs on every tool, fabric, and SKU across\n'
-                'your showroom in real time.',
+                'Keep tabs on every tool, fabric, and SKU '
+                'across your showroom in real time.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontSize: 12,
-                  height: 1.5,
-                  color: Color(0xFF777777),
+                  fontSize: 14,
+                  height: 1.7,
+                  color: Color(0xFF777F78),
                 ),
               ),
 
-              const Spacer(flex: 5),
+              const Spacer(flex: 3),
 
-              // Page Indicators
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  _buildIndicator(true),
-                  const SizedBox(width: 6),
                   _buildIndicator(false),
-                  const SizedBox(width: 6),
+                  const SizedBox(width: 8),
+                  _buildIndicator(true),
+                  const SizedBox(width: 8),
                   _buildIndicator(false),
                 ],
               ),
 
-              const SizedBox(height: 25),
+              const SizedBox(height: 28),
 
-              // Next Button
               SizedBox(
                 width: double.infinity,
-                height: 48,
+                height: 54,
                 child: ElevatedButton(
                   onPressed: onNext,
                   style: ElevatedButton.styleFrom(
@@ -113,20 +107,20 @@ class OnboardingPage2 extends StatelessWidget {
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(5),
+                      borderRadius: BorderRadius.circular(12),
                     ),
                   ),
                   child: const Text(
                     'Next',
                     style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                 ),
               ),
 
-              const SizedBox(height: 18),
+              const SizedBox(height: 24),
             ],
           ),
         ),
@@ -137,8 +131,8 @@ class OnboardingPage2 extends StatelessWidget {
   Widget _buildIndicator(bool isActive) {
     return AnimatedContainer(
       duration: const Duration(milliseconds: 250),
-      height: 6,
-      width: isActive ? 27 : 6,
+      height: 7,
+      width: isActive ? 28 : 7,
       decoration: BoxDecoration(
         color: isActive
             ? primaryColor
