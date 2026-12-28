@@ -18,8 +18,8 @@ class _SignupPageState extends State<SignupPage> {
   bool obscurePassword = true;
   bool obscureConfirmPassword = true;
 
-  final Color darkGreen = const Color(0xFF203F34);
-  final Color backgroundColor = const Color(0xFFF7F7F3);
+  static const Color darkGreen = Color(0xFF203F34);
+  static const Color backgroundColor = Color(0xFFF7F7F3);
 
   @override
   void dispose() {
@@ -39,6 +39,7 @@ class _SignupPageState extends State<SignupPage> {
     bool isPassword = false,
     bool obscureText = false,
     VoidCallback? togglePassword,
+    TextInputType keyboardType = TextInputType.text,
   }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -46,66 +47,54 @@ class _SignupPageState extends State<SignupPage> {
         Text(
           label,
           style: const TextStyle(
-            fontSize: 10,
+            fontSize: 13,
             fontWeight: FontWeight.w600,
+            color: Color(0xFF303A33),
           ),
         ),
-        const SizedBox(height: 4),
-
-        SizedBox(
-          height: 37,
-          child: TextField(
-            controller: controller,
-            obscureText: obscureText,
-            style: const TextStyle(fontSize: 10),
-            decoration: InputDecoration(
-              hintText: hint,
-              hintStyle: const TextStyle(
-                fontSize: 10,
-                color: Colors.black38,
-              ),
-              prefixIcon: Icon(
-                icon,
-                size: 15,
-                color: Colors.black45,
-              ),
-              suffixIcon: isPassword
-                  ? IconButton(
-                      padding: EdgeInsets.zero,
-                      icon: Icon(
-                        obscureText
-                            ? Icons.visibility_outlined
-                            : Icons.visibility_off_outlined,
-                        size: 15,
-                        color: Colors.black45,
-                      ),
-                      onPressed: togglePassword,
-                    )
-                  : null,
-              contentPadding: const EdgeInsets.symmetric(
-                vertical: 8,
-                horizontal: 10,
-              ),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(9),
-              ),
-              enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(9),
-                borderSide: const BorderSide(
-                  color: Color(0xFFE5E5E5),
-                ),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(9),
-                borderSide: BorderSide(
-                  color: darkGreen,
-                ),
-              ),
-            ),
+        const SizedBox(height: 8),
+        TextField(
+          controller: controller,
+          obscureText: obscureText,
+          keyboardType: keyboardType,
+          decoration: InputDecoration(
+            hintText: hint,
+            prefixIcon: Icon(icon, color: const Color(0xFF849087)),
+            suffixIcon: isPassword
+                ? IconButton(
+                    onPressed: togglePassword,
+                    icon: Icon(
+                      obscureText
+                          ? Icons.visibility_off_outlined
+                          : Icons.visibility_outlined,
+                      color: const Color(0xFF849087),
+                    ),
+                  )
+                : null,
           ),
         ),
       ],
     );
+  }
+
+  void createAccount() {
+    if (fullNameController.text.trim().isEmpty ||
+        shopNameController.text.trim().isEmpty ||
+        emailController.text.trim().isEmpty ||
+        passwordController.text.isEmpty ||
+        confirmPasswordController.text.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Please fill in all fields')),
+      );
+    } else if (passwordController.text != confirmPasswordController.text) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Passwords do not match')),
+      );
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Account details submitted!')),
+      );
+    }
   }
 
   @override
@@ -113,259 +102,178 @@ class _SignupPageState extends State<SignupPage> {
     return Scaffold(
       backgroundColor: backgroundColor,
       body: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            return SingleChildScrollView(
-              child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  minHeight: constraints.maxHeight,
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(
+            horizontal: 26,
+            vertical: 25,
+          ),
+          child: Column(
+            children: [
+              const SizedBox(height: 10),
+
+              // Logo
+              Container(
+                height: 65,
+                width: 65,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFE4F1E8),
+                  borderRadius: BorderRadius.circular(18),
                 ),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 20,
-                    vertical: 12,
-                  ),
-                  child: Column(
-                    children: [
-                      // Logo
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Container(
-                            height: 22,
-                            width: 22,
-                            decoration: BoxDecoration(
-                              color: darkGreen,
-                              borderRadius: BorderRadius.circular(7),
-                            ),
-                            child: const Icon(
-                              Icons.inventory_2,
-                              color: Colors.white,
-                              size: 12,
-                            ),
-                          ),
-                          const SizedBox(width: 5),
-                          const Text(
-                            'STOCKSENSE',
-                            style: TextStyle(
-                              fontSize: 10,
-                              fontWeight: FontWeight.bold,
-                              color: Color(0xFF203F34),
-                            ),
-                          ),
-                        ],
-                      ),
+                child: const Icon(
+                  Icons.inventory_2_outlined,
+                  size: 34,
+                  color: darkGreen,
+                ),
+              ),
+              const SizedBox(height: 15),
 
-                      const SizedBox(height: 5),
+              const Text(
+                'STOCKSENSE',
+                style: TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 2,
+                  color: darkGreen,
+                ),
+              ),
+              const SizedBox(height: 6),
+              const Text(
+                'Know Your Stock. Plan Smarter.',
+                style: TextStyle(
+                  fontSize: 13,
+                  color: Color(0xFF777F78),
+                ),
+              ),
 
-                      const Text(
-                        'Know Your Stock. Plan Smarter.',
-                        style: TextStyle(
-                          fontSize: 7,
-                          color: Colors.black54,
-                        ),
-                      ),
+              const SizedBox(height: 35),
 
-                      const SizedBox(height: 34),
-
-                      // Signup Card
-                      Container(
-                        width: double.infinity,
-                        padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(13),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withValues(alpha: 0.5),
-                              blurRadius: 10,
-                              offset: const Offset(0, 3),
-                            ),
-                          ],
-                        ),
-
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text(
-                              'Create Your Account',
-                              style: TextStyle(
-                                fontSize: 15,
-                                fontWeight: FontWeight.bold,
-                                color: Color(0xFF292929),
-                              ),
-                            ),
-
-                            const SizedBox(height: 3),
-
-                            const Text(
-                              'Set up your shop profile in under a minute.',
-                              style: TextStyle(
-                                fontSize: 8,
-                                color: Colors.black54,
-                              ),
-                            ),
-
-                            const SizedBox(height: 12),
-
-                            // Full Name
-                            buildTextField(
-                              label: 'Full Name',
-                              hint: 'Roshani Mehta',
-                              controller: fullNameController,
-                              icon: Icons.person_outline,
-                            ),
-
-                            const SizedBox(height: 8),
-
-                            // Shop Name
-                            buildTextField(
-                              label: 'Shop Name',
-                              hint: 'Health & Loom Furnishings',
-                              controller: shopNameController,
-                              icon: Icons.store_outlined,
-                            ),
-
-                            const SizedBox(height: 8),
-
-                            // Email
-                            buildTextField(
-                              label: 'Email Address',
-                              hint: 'roshani@hearthandloom.in',
-                              controller: emailController,
-                              icon: Icons.mail_outline,
-                            ),
-
-                            const SizedBox(height: 8),
-
-                            // Password
-                            buildTextField(
-                              label: 'Password',
-                              hint: 'Create a password',
-                              controller: passwordController,
-                              icon: Icons.lock_outline,
-                              isPassword: true,
-                              obscureText: obscurePassword,
-                              togglePassword: () {
-                                setState(() {
-                                  obscurePassword = !obscurePassword;
-                                });
-                              },
-                            ),
-
-                            const SizedBox(height: 8),
-
-                            // Confirm Password
-                            buildTextField(
-                              label: 'Confirm Password',
-                              hint: 'Re-enter your password',
-                              controller: confirmPasswordController,
-                              icon: Icons.lock_outline,
-                              isPassword: true,
-                              obscureText: obscureConfirmPassword,
-                              togglePassword: () {
-                                setState(() {
-                                  obscureConfirmPassword =
-                                      !obscureConfirmPassword;
-                                });
-                              },
-                            ),
-
-                            const SizedBox(height: 12),
-
-                            // Create Account Button
-                            SizedBox(
-                              width: double.infinity,
-                              height: 32,
-                              child: ElevatedButton(
-                                onPressed: () {
-                                  if (fullNameController.text.isEmpty ||
-                                      shopNameController.text.isEmpty ||
-                                      emailController.text.isEmpty ||
-                                      passwordController.text.isEmpty ||
-                                      confirmPasswordController.text.isEmpty) {
-                                    ScaffoldMessenger.of(context).showSnackBar(
-                                      const SnackBar(
-                                        content: Text(
-                                          'Please fill in all fields',
-                                        ),
-                                      ),
-                                    );
-                                  } else if (passwordController.text !=
-                                      confirmPasswordController.text) {
-                                    ScaffoldMessenger.of(context).showSnackBar(
-                                      const SnackBar(
-                                        content: Text(
-                                          'Passwords do not match',
-                                        ),
-                                      ),
-                                    );
-                                  } else {
-                                    ScaffoldMessenger.of(context).showSnackBar(
-                                      const SnackBar(
-                                        content: Text(
-                                          'Account details submitted!',
-                                        ),
-                                      ),
-                                    );
-                                  }
-                                },
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: darkGreen,
-                                  foregroundColor: Colors.white,
-                                  elevation: 0,
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
-                                ),
-                                child: const Text(
-                                  'Create Account',
-                                  style: TextStyle(
-                                    fontSize: 9,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-
-                      const SizedBox(height: 32),
-
-                      // Sign In
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const Text(
-                            'Already have an account? ',
-                            style: TextStyle(
-                              fontSize: 8,
-                              color: Colors.black54,
-                            ),
-                          ),
-
-                          GestureDetector(
-                            onTap: () {
-                              Navigator.pop(context);
-                            },
-                            child: Text(
-                              'Sign In',
-                              style: TextStyle(
-                                fontSize: 8,
-                                fontWeight: FontWeight.bold,
-                                color: darkGreen,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
+              // Heading
+              const Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  'Create Your Account',
+                  style: TextStyle(
+                    fontSize: 25,
+                    fontWeight: FontWeight.w700,
+                    color: Color(0xFF202A24),
                   ),
                 ),
               ),
-            );
-          },
+              const SizedBox(height: 8),
+              const Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  'Set up your shop profile to get started.',
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: Color(0xFF777F78),
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 27),
+
+              // Full Name
+              buildTextField(
+                label: 'Full Name',
+                hint: 'Enter your full name',
+                controller: fullNameController,
+                icon: Icons.person_outline,
+              ),
+              const SizedBox(height: 19),
+
+              // Shop Name
+              buildTextField(
+                label: 'Shop Name',
+                hint: 'Enter your shop name',
+                controller: shopNameController,
+                icon: Icons.store_outlined,
+              ),
+              const SizedBox(height: 19),
+
+              // Email
+              buildTextField(
+                label: 'Email Address',
+                hint: 'Enter your email',
+                controller: emailController,
+                icon: Icons.email_outlined,
+                keyboardType: TextInputType.emailAddress,
+              ),
+              const SizedBox(height: 19),
+
+              // Password
+              buildTextField(
+                label: 'Password',
+                hint: 'Create a password',
+                controller: passwordController,
+                icon: Icons.lock_outline,
+                isPassword: true,
+                obscureText: obscurePassword,
+                togglePassword: () {
+                  setState(() {
+                    obscurePassword = !obscurePassword;
+                  });
+                },
+              ),
+              const SizedBox(height: 19),
+
+              // Confirm Password
+              buildTextField(
+                label: 'Confirm Password',
+                hint: 'Re-enter your password',
+                controller: confirmPasswordController,
+                icon: Icons.lock_outline,
+                isPassword: true,
+                obscureText: obscureConfirmPassword,
+                togglePassword: () {
+                  setState(() {
+                    obscureConfirmPassword = !obscureConfirmPassword;
+                  });
+                },
+              ),
+
+              const SizedBox(height: 30),
+
+              // Create Account Button
+              SizedBox(
+                width: double.infinity,
+                height: 54,
+                child: ElevatedButton(
+                  onPressed: createAccount,
+                  child: const Text('Create Account'),
+                ),
+              ),
+
+              const SizedBox(height: 25),
+
+              // Sign In
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Text(
+                    'Already have an account? ',
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: Color(0xFF777F78),
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: () {
+                      Navigator.pop(context);
+                    },
+                    child: const Text(
+                      'Sign In',
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        color: darkGreen,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
