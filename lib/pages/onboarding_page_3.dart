@@ -9,9 +9,8 @@ class OnboardingPage3 extends StatelessWidget {
     required this.onGetStarted,
   });
 
-  static const Color backgroundColor = Color(0xFFF5FAF6);
-  static const Color primaryColor = Color(0xFF203D32);
-  static const Color iconBackground = Color(0xFFE4F1E8);
+  static const Color backgroundColor = Color(0xFFF7F7F3);
+  static const Color primaryColor = Color(0xFF203F34);
 
   @override
   Widget build(BuildContext context) {
@@ -19,73 +18,71 @@ class OnboardingPage3 extends StatelessWidget {
       backgroundColor: backgroundColor,
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
+          padding: const EdgeInsets.symmetric(horizontal: 26),
           child: Column(
             children: [
-              const Spacer(flex: 4),
+              const Spacer(flex: 2),
 
-              // QR Scan Icon
               Container(
-                height: 74,
-                width: 74,
-                decoration: const BoxDecoration(
-                  color: iconBackground,
+                height: 112,
+                width: 112,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFE4F1E8),
                   shape: BoxShape.circle,
+                  border: Border.all(
+                    color: const Color(0xFFD5E7DA),
+                  ),
                 ),
                 child: const Icon(
                   Icons.qr_code_scanner,
-                  size: 30,
+                  size: 46,
                   color: primaryColor,
                 ),
               ),
 
-              const SizedBox(height: 22),
+              const SizedBox(height: 36),
 
-              // Title
               const Text(
                 'Scan & Order in Seconds',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.black87,
+                  fontSize: 23,
+                  fontWeight: FontWeight.w700,
+                  color: Color(0xFF202A24),
                 ),
               ),
 
-              const SizedBox(height: 8),
+              const SizedBox(height: 16),
 
-              // Subtitle
               const Text(
                 'Update stock on the floor and send purchase '
                 'orders to your mills effortlessly.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontSize: 11,
-                  height: 1.5,
-                  color: Colors.black54,
+                  fontSize: 14,
+                  height: 1.7,
+                  color: Color(0xFF777F78),
                 ),
               ),
 
-              const Spacer(flex: 5),
+              const Spacer(flex: 3),
 
-              // Page Indicators
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   _buildIndicator(false),
-                  const SizedBox(width: 9),
+                  const SizedBox(width: 8),
                   _buildIndicator(false),
-                  const SizedBox(width: 9),
+                  const SizedBox(width: 8),
                   _buildIndicator(true),
                 ],
               ),
 
-              const SizedBox(height: 38),
+              const SizedBox(height: 28),
 
-              // Get Started Button
               SizedBox(
                 width: double.infinity,
-                height: 52,
+                height: 54,
                 child: ElevatedButton(
                   onPressed: onGetStarted,
                   style: ElevatedButton.styleFrom(
@@ -93,20 +90,20 @@ class OnboardingPage3 extends StatelessWidget {
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(5),
+                      borderRadius: BorderRadius.circular(12),
                     ),
                   ),
                   child: const Text(
                     'Get Started',
                     style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w500,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                 ),
               ),
 
-              const SizedBox(height: 13),
+              const SizedBox(height: 24),
             ],
           ),
         ),
@@ -117,12 +114,12 @@ class OnboardingPage3 extends StatelessWidget {
   Widget _buildIndicator(bool isActive) {
     return AnimatedContainer(
       duration: const Duration(milliseconds: 250),
-      width: isActive ? 27 : 7,
       height: 7,
+      width: isActive ? 28 : 7,
       decoration: BoxDecoration(
         color: isActive
             ? primaryColor
-            : Colors.black.withValues(alpha: 0.5),
+            : const Color(0xFFD5DDD7),
         borderRadius: BorderRadius.circular(10),
       ),
     );
